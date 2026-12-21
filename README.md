@@ -2,6 +2,15 @@
 
 A self-contained [Agent Skill](https://agentskills.io) that drives Google Cloud Console via [`web3`](https://github.com/matti/web3) to provision one permanent Google OAuth 2.0 Desktop client (`GAuth`) for all of your CLI tools, scripts, and agents.
 
+## Why
+
+Setting up Google OAuth by hand sucks:
+
+- Creating a GCP project, clicking through Google Auth Platform onboarding, discovering that **Publish app** stays disabled until Branding has a homepage URL, privacy policy URL, and authorized domain, and hitting trademark rejections if your app name contains `Google`.
+- Losing the one-time `client_secret` popup, enabling a dozen APIs one by one, and getting burned by the silent 7-day `Testing` mode `invalid_grant` refresh-token expiry trap.
+
+And built-in connectors or single-account setups lock you into **one Gmail account inside one app**. With one shared `External + In production` `GAuth` client stored at `${XDG_CONFIG_HOME:-$HOME/.config}/google-oauth/client_secrets.json`, **every** agent and tool you use (Claude Code, Codex, Antigravity, MCP servers, `mailbox`, `unlost`, `youtubeuploader`, and your own scripts) works across **all** of your personal `@gmail.com` and Google Workspace accounts (up to 100 lifetime users) with permanent refresh tokens and no Google verification or CASA audit. Each tool still requests only the scopes it needs and keeps its own tokens separate.
+
 ## What it does
 
 - Creates a clean Google Cloud project (`gauth`) without touching existing projects.
